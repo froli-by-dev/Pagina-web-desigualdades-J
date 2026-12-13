@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DESIGUALDADES CUADRÁTICAS</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+</head>
+<body>
+
+  <div class="contenedor">
+
+    <!-- Cabecera Editorial Asimétrica -->
+    <header>
+      <div>
+        <div class="logo-materia">PRE CALCULO · ESTUDIO DE DESIGUALDADES</div>
+        <h1>DESIGUALDADES CUADRÁTICAS</h1>
+      </div>
+              FESA · COLEGIO ESPECIALIZADO EN ATLETAS DE ALTO RENDIMIENTO
+              <br />
+              Pre cálculo · Primer año de bachillerato
+        
+      <div class="definicion">
+        Una desigualdad cuadrática relaciona una expresión polinómica de segundo grado con cero mediante un signo de orden.
+        <span class="formula-destacada">ax² + bx + c &gt; 0 · ax² + bx + c &lt; 0 (con a ≠ 0)</span>
+      </div>
+    </header>
+
+    <!-- Sección de 4 Pasos -->
+    <section class="seccion-metodo">
+      <h2 class="titulo-sección">MÉTODO DE RESOLUCIÓN</h2>
+      <div class="pasos-grid">
+        <article class="paso-item">
+          <div class="paso-num">01</div>
+          <h3 class="paso-titulo">ORDENAR A CERO</h3>
+          <p class="paso-desc">Traslada todos los términos a un mismo miembro para dejar cero en el lado opuesto de la desigualdad.</p>
+        </article>
+
+        <article class="paso-item">
+          <div class="paso-num">02</div>
+          <h3 class="paso-titulo">HALLAR PUNTOS CRÍTICOS</h3>
+          <p class="paso-desc">Resuelve la ecuación asociada ax² + bx + c = 0 mediante factorización o fórmula general.</p>
+        </article>
+
+        <article class="paso-item">
+          <div class="paso-num">03</div>
+          <h3 class="paso-titulo">ANALIZAR SIGNOS</h3>
+          <p class="paso-desc">Ubica las raíces en la recta real y evalúa el signo de la expresión en cada intervalo formado.</p>
+        </article>
+
+        <article class="paso-item">
+          <div class="paso-num">04</div>
+          <h3 class="paso-titulo">CONJUNTO SOLUCIÓN</h3>
+          <p class="paso-desc">Selecciona los intervalos que cumplen el signo solicitado, incluyendo extremos si es ≤ o ≥.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Sección Asimétrica: Biblioteca y Contacto -->
+    <main class="cuerpo-asimetrico">
+      <!-- Columna Izquierda: Biblioteca Digital -->
+      <section>
+        <h2 class="titulo-sección">BIBLIOTECA DIGITAL</h2>
+
+        <div class="zona-subida" id="zonaSubida">
+          <p>Agrega guías, ejercicios o apuntes en formato PDF, Word o imagen.</p>
+          <label for="inputArchivo" class="btn-azul">Subir archivo</label>
+          <input type="file" id="inputArchivo" multiple />
+        </div>
+
+        <ul class="lista-archivos" id="listaArchivos">
+          {% if archivos %}
+            {% for archivo in archivos %}
+              <li class="archivo-item">
+                <div class="archivo-info">
+                  <span class="archivo-nombre">{{ archivo }}</span>
+                  <span class="archivo-meta">Tamaño: -</span>
+                </div>
+                <div class="archivo-acciones">
+                  <button class="btn-accion btn-descargar" data-filename="{{ archivo }}">Descargar</button>
+                  <button class="btn-accion btn-eliminar" data-filename="{{ archivo }}">Eliminar</button>
+                </div>
+              </li>
+            {% endfor %}
+          {% else %}
+            <li class="estado-vacio">No hay documentos cargados en la biblioteca.</li>
+          {% endif %}
+        </ul>
+      </section>
+
+      <!-- Columna Derecha Desplazada: Contacto -->
+      <aside class="bloque-contacto">
+        <h2 class="titulo-sección">CONTACTO</h2>
+        <p class="mensaje-consulta">«Escríbenos por cualquier consulta»</p>
+
+        <div class="autor-card">
+          <div class="autor-nombre">Jesús Adrián Velasco Cedillos</div>
+          <a href="mailto:jesus.velasco@ceas.edu.sv" class="autor-correo">jesus.velasco@ceas.edu.sv</a>
+          <div class="contacto-botones">
+            <a href="mailto:jesus.velasco@ceas.edu.sv" class="btn-blanco-outline">Enviar correo</a>
+            <button type="button" class="btn-blanco-outline" onclick="copiarCorreo('jesus.velasco@ceas.edu.sv', this)">Copiar</button>
+          </div>
+        </div>
+
+        <div class="autor-card">
+          <div class="autor-nombre">Oscar Ariel Vigil Calderon</div>
+          <a href="mailto:oscar.vigil@ceas.edu.sv" class="autor-correo">oscar.vigil@ceas.edu.sv</a>
+          <div class="contacto-botones">
+            <a href="mailto:oscar.vigil@ceas.edu.sv" class="btn-blanco-outline">Enviar correo</a>
+            <button type="button" class="btn-blanco-outline" onclick="copiarCorreo('oscar.vigil@ceas.edu.sv', this)">Copiar</button>
+          </div>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <script>
+    const CLAVE_STORAGE = "biblioteca_desigualdades_v2";
+
+    const archivosIniciales = [
+      {
+        id: "demo-1",
+        nombre: "Guía práctica de desigualdades cuadráticas.txt",
+        tamano: "1.2 KB",
+        contenido:
+          "GUÍA PRÁCTICA DE DESIGUALDADES CUADRÁTICAS\n\n" +
+          "Ejemplo resuelto: x² - 5x + 6 > 0\n" +
+          "1. Factorizar: (x - 2)(x - 3) > 0\n" +
+          "2. Puntos críticos: x = 2 y x = 3\n" +
+          "3. Intervalos: (-∞, 2) positivo, (2, 3) negativo, (3, +∞) positivo\n" +
+          "4. Solución: (-∞, 2) U (3, +∞)"
+      },
+      {
+        id: "demo-2",
+        nombre: "Ejercicios propuestos con respuesta.txt",
+        tamano: "1.1 KB",
+        contenido:
+          "EJERCICIOS PROPUESTOS\n\n" +
+          "1) x² - 9 ≤ 0  -->  Solución: [-3, 3]\n" +
+          "2) 2x² - 8x > 0  -->  Solución: (-∞, 0) U (4, +∞)\n" +
+          "3) x² + 2x - 15 ≥ 0  -->  Solución: (-∞, -5] U [3, +∞)"
+      }
+    ];
+
+    function obtenerArchivos() {
+      const guardados = localStorage.getItem(CLAVE_STORAGE);
+      if (guardados) {
+        return JSON.parse(guardados);
+      }
+      localStorage.setItem(CLAVE_STORAGE, JSON.stringify(archivosIniciales));
+      return archivosIniciales;
+    }
+
+    function guardarArchivos(lista) {
+      localStorage.setItem(CLAVE_STORAGE, JSON.stringify(lista));
+    }
+
+    function formatearTamano(bytes) {
+      if (bytes < 1024) return bytes + " B";
+      if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(1) + " KB";
+      return (bytes / (1024 * 1024)).toFixed(2) + " MB";
+    }
+
+    function renderizarBiblioteca() {
+      const listaEl = document.getElementById("listaArchivos");
+      const archivos = obtenerArchivos();
+      listaEl.innerHTML = "";
+
+      if (archivos.length === 0) {
+        listaEl.innerHTML = '<li class="estado-vacio">No hay documentos cargados en la biblioteca.</li>';
+        return;
+      }
+
+      archivos.forEach((archivo) => {
+        const li = document.createElement("li");
+        li.className = "archivo-item";
+
+        const info = document.createElement("div");
+        info.className = "archivo-info";
+        info.innerHTML = `
+          <span class="archivo-nombre">${archivo.nombre}</span>
+          <span class="archivo-meta">Tamaño: ${archivo.tamano}</span>
+        `;
+
+        const acciones = document.createElement("div");
+        acciones.className = "archivo-acciones";
+
+        const btnDescargar = document.createElement("button");
+        btnDescargar.className = "btn-accion btn-descargar";
+        btnDescargar.textContent = "Descargar";
+        btnDescargar.dataset.filename = archivo.nombre;
+        btnDescargar.onclick = () => descargarArchivo(archivo);
+
+        const btnEliminar = document.createElement("button");
+        btnEliminar.className = "btn-accion btn-eliminar";
+        btnEliminar.textContent = "Eliminar";
+        btnEliminar.dataset.filename = archivo.id;
+        btnEliminar.onclick = () => eliminarArchivo(archivo.id);
+
+        acciones.appendChild(btnDescargar);
+        acciones.appendChild(btnEliminar);
+
+        li.appendChild(info);
+        li.appendChild(acciones);
+        listaEl.appendChild(li);
+      });
+    }
+
+    function descargarArchivo(archivo) {
+      const enlace = document.createElement("a");
+      if (archivo.dataUrl) {
+        enlace.href = archivo.dataUrl;
+      } else {
+        const blob = new Blob([archivo.contenido || ""], { type: "text/plain;charset=utf-8" });
+        enlace.href = URL.createObjectURL(blob);
+      }
+      enlace.download = archivo.nombre;
+      document.body.appendChild(enlace);
+      enlace.click();
+      document.body.removeChild(enlace);
+    }
+
+    function eliminarArchivo(id) {
+      const actualizados = obtenerArchivos().filter((item) => item.id !== id);
+      guardarArchivos(actualizados);
+      renderizarBiblioteca();
+    }
+
+    document.getElementById("inputArchivo").addEventListener("change", function (evento) {
+      const seleccionados = Array.from(evento.target.files);
+      if (!seleccionados.length) return;
+
+      const listaActual = obtenerArchivos();
+      let procesados = 0;
+
+      seleccionados.forEach((file) => {
+        const lector = new FileReader();
+        lector.onload = function (e) {
+          listaActual.unshift({
+            id: "file-" + Date.now() + "-" + Math.random().toString(36).slice(2, 7),
+            nombre: file.name,
+            tamano: formatearTamano(file.size),
+            dataUrl: e.target.result
+          });
+          procesados++;
+          if (procesados === seleccionados.length) {
+            guardarArchivos(listaActual);
+            renderizarBiblioteca();
+          }
+        };
+        lector.readAsDataURL(file);
+      });
+
+      evento.target.value = "";
+    });
+
+    function copiarCorreo(correo, boton) {
+      navigator.clipboard.writeText(correo).then(() => {
+        const textoOriginal = boton.textContent;
+        boton.textContent = "Copiado";
+        setTimeout(() => {
+          boton.textContent = textoOriginal;
+        }, 1800);
+      });
+    }
+
+    renderizarBiblioteca();
+  </script>
+</div>
+
+<footer class="footer">
+  <div class="contenedor">
+    <div class="footer-grid">
+      <div class="footer-about">
+        <div class="logo-materia pequenio">PRE CALCULO · DESIGUALDAD</div>
+        <p class="pequeno">© 2026 Proyecto Académico. FESA.</p>
+      </div>
+
+    </div>
+    <div class="footer-contact">
+      <p>Contacto: jesus.velasco@ceas.edu.sv / oscar.vigil@ceas.edu.sv
+      </br>
+      Oscar Ariel Vigil Calderon
+      </br>
+      Jesús Adrián Velasco Cedillos
+      </p>
+
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
